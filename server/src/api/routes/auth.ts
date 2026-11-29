@@ -8,6 +8,7 @@ const JWT = process.env.JWT;
 
 // POST -> /api/auth/register
 router.post('/register', async (req, res) => {
+    if (!req.body) return res.status(400).json({error: 'No body provided'});
     const {email, password} = req.body;
 
     if (!email || !password) {
@@ -30,6 +31,7 @@ router.post('/register', async (req, res) => {
 
 // POST -> /api/auth/login
 router.post('/login', async (req, res) => {
+    if (!req.body) return res.status(400).json({error: 'No body provided'});
     const {email, password} = req.body;
 
     if (!email || !password) {
