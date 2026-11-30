@@ -42,7 +42,7 @@ router.delete('/:id', async (req, res) => {
   
   try {
     await prisma.task.delete({where: {id, userId: req.userId}});
-    return res.status(204);
+    return res.sendStatus(204);
   } catch (err) {
     return res.status(404).json({error: 'Task not found'});
   }

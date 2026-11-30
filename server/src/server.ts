@@ -3,7 +3,7 @@ import cors from 'cors';
 import tasksRouter from './api/routes/tasks.js';
 import authRouter from './api/routes/auth.js';
 
-const app = express();
+export const app = express();
 app.use(cors());
 app.use(express.json());
 
@@ -15,4 +15,6 @@ app.get('/api/health', (req, res) => {
     console.log(req);
 })
 
-app.listen(3001, () => console.log('Server running on port 3001'));
+if (process.env.NODE_ENV !== 'test') {
+    app.listen(process.env.SERVER_PORT, () => console.log('Server running on port 3001'));
+}
