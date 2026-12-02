@@ -1,20 +1,35 @@
 import './reset.css';
-import { useState } from "react"
+import { useState, type ReactNode } from "react"
 import Header from "./components/header/Header";
 import Actions from './components/actionButtons/Actions';
 import Board from './components/Board/Board';
+import { BrowserRouter, Navigate, Routes, Route } from 'react-router-dom';
+import Login from './pages/Login';
+import Register from './pages/Register';
+import MainPage from './pages/MainPage';
+
+function ProtectedRoute({children}: {children: ReactNode}) {
+  const token = localStorage.getItem('token');
+  if(!token) {
+    return <Navigate to="/login" replace/>;
+  }
+  return <>{children}</>
+}
 
 function App() {
-  const [tasks, setTasks] = useState([]);
-
   return (
-    <div>
-        <Header/>
+    <BrowserRouter>
+      <Routes>
+        <Route path='/login' element={<Login/>} />
+        <Route path='/register' element={<Register/>} />
 
-        <Actions tasks={tasks} setTasks={setTasks} />
-
-        <Board tasks={tasks} setTasks={setTasks} />
-    </div>
+        <Route path='/' element={
+          <ProtectedRoute>
+              <MainPage/>
+          </ProtectedRoute>
+        }/>
+      </Routes>
+    </BrowserRouter>
   );
 }
 

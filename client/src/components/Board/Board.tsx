@@ -20,8 +20,14 @@ function Board({ tasks, setTasks }: BoardProps) {
   useEffect(() => {
     async function fetchTasks() {
       try {
-        const response = await fetch('http://localhost:3001/api/tasks');
+        const token = localStorage.getItem('token');
+        const response = await fetch('http://localhost:3001/api/tasks', {
+          headers: { Authorization: `Bearer ${token}` }
+        });
         const data = await response.json();
+        if (!response.ok) {
+          throw new Error(data.error || 'Failed to fetch data');
+        }
         setTasks(data);
       } catch (err) {
         console.log('Failed to fetch data');
@@ -39,9 +45,13 @@ function Board({ tasks, setTasks }: BoardProps) {
   // change status handler
   const handleStatusChange = async (taskId: number, newStatus: Status) => {
     try {
+      const token = localStorage.getItem('token');
       const response = await fetch(`http://localhost:3001/api/tasks/${taskId}`, {
         method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}` 
+        },
         body: JSON.stringify({ status: newStatus }),
       });
       const updatedTask = await response.json();
@@ -58,8 +68,12 @@ function Board({ tasks, setTasks }: BoardProps) {
   // DELETE a task
   const handleDelete = async (taskId: number) => {
     try {
+      const token = localStorage.getItem('token');
       await fetch(`http://localhost:3001/api/tasks/${taskId}`, {
         method: 'DELETE',
+        headers: {
+          'Authorization': `Bearer ${token}`
+        }
       });
       setTasks((prev) => prev.filter((task) => task.id !== taskId));
     } catch (err) {

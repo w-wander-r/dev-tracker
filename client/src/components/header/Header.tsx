@@ -1,14 +1,26 @@
+import { useNavigate } from 'react-router-dom';
 import './index.css';
 function Header() {
-    
+    const navigate = useNavigate();
+
+    const handleLogout = () => {
+        localStorage.removeItem('token');
+        localStorage.removeItem('user');
+        navigate('/login');
+    }
+
     return(
         <header>
             <div className="header-wrapper">
                 <img className="logo" src="/logo/dev-tracker-logo.svg" alt="DevTracker Logo" />
-                <div className="login-btn-wrapper">
-                    <button className='secondary-btn'>Sign in</button>
-                    <button className='secondary-btn'>Sign up</button>
-                </div>
+                {localStorage.getItem('token') 
+                ? (<button onClick={handleLogout} className='secondary-btn'>Log out</button>)
+                : (
+                    <div className="login-btn-wrapper">
+                        <button onClick={() => navigate('/login')} className='secondary-btn'>Sign in</button>
+                        <button onClick={() => navigate('/register')} className='secondary-btn'>Sign up</button>
+                    </div>
+                )}
             </div>
         </header>
     );

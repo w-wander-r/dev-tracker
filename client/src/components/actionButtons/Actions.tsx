@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState } from 'react';
 import './index.css';
 
 function Actions({tasks, setTasks}) {
@@ -6,17 +6,21 @@ function Actions({tasks, setTasks}) {
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        fetch('http://localhost:3001/api/tasks' , {
-        method: 'POST',
-        headers: {"Content-Type": "application/json"},
-        body: JSON.stringify({title: newTaskTitle})
+        const token = localStorage.getItem('token');
+        fetch('http://localhost:3001/api/tasks', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify({title: newTaskTitle})
         })
         .then(res => res.json())
         .then(savedTask => {
             setTasks([...tasks, savedTask]);
             setNewTaskTitle('');
-        })
-    }
+        });
+    };
 
     return(
         <div className="actions-wrapper">
