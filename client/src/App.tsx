@@ -1,4 +1,5 @@
 import './reset.css';
+import './index.css';
 import { useState, type ReactNode } from "react"
 import Header from "./components/header/Header";
 import Actions from './components/actionButtons/Actions';

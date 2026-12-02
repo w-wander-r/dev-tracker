@@ -84,10 +84,13 @@ function Board({ tasks, setTasks }: BoardProps) {
   return (
     <div className="board">
       {columns.map(({ status, tasks: columnTasks }) => (
-        <div key={status} className="board-column">
+        <div key={status} className="board-column" data-status={status}>
           <h2 className="column-title">{status}</h2>
           <ul className="task-list">
-            {columnTasks.map((task) => (
+            {columnTasks.length === 0 ? (
+              <li className="empty-column">No tasks</li>
+            ) : (
+              columnTasks.map((task) => (
               <li key={task.id} className="task-card">
                 <span className="task-title">{task.title}</span>
                 <div className="task-actions">
@@ -111,7 +114,7 @@ function Board({ tasks, setTasks }: BoardProps) {
                   </button>
                 </div>
               </li>
-            ))}
+            )))}
           </ul>
         </div>
       ))}

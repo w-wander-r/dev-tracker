@@ -10,7 +10,7 @@ function Header() {
     }
 
     return(
-        <header>
+        <header className="header">
             <div className="header-wrapper">
                 <img className="logo" src="/logo/dev-tracker-logo.svg" alt="DevTracker Logo" />
                 {localStorage.getItem('token') 

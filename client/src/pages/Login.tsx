@@ -1,5 +1,6 @@
 import { useState, type SubmitEvent } from "react";
 import { useNavigate } from "react-router-dom";
+import './Login.css';
 
 function Login() {
     const [email, setEmail] = useState('');
@@ -34,31 +35,31 @@ function Login() {
     };
 
     return (
-    <div style={{ maxWidth: '400px', margin: '50px auto', padding: '20px', border: '1px solid #ccc', borderRadius: '8px' }}>
-      <h2>Sign In</h2>
-      {error && <p style={{ color: 'red' }}>{error}</p>}
-      <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-        <input 
-          type="email" 
-          placeholder="Email" 
-          value={email} 
-          onChange={(e) => setEmail(e.target.value)} 
-          required 
-          style={{ padding: '8px' }}
-        />
-        <input 
-          type="password" 
-          placeholder="Password" 
-          value={password} 
-          onChange={(e) => setPassword(e.target.value)} 
-          required 
-          style={{ padding: '8px' }}
-        />
-        <button type="submit" style={{ padding: '10px', cursor: 'pointer' }}>Login</button>
-      </form>
-      <p style={{ marginTop: '10px' }}>
-        Don't have an account? <a href="/register">Sign up</a>
-      </p>
+    <div className="login-page">
+      <div className="login-card">
+        <h2>Sign In</h2>
+        {error && <p className="login-error">{error}</p>}
+        <form onSubmit={handleSubmit} className="login-form">
+          <input
+            type="email"
+            placeholder="Email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
+          <input
+            type="password"
+            placeholder="Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
+          <button type="submit">Login</button>
+        </form>
+        <p className="login-footer">
+          Don't have an account? <a href="/register">Sign up</a>
+        </p>
+      </div>
     </div>
   );
 }

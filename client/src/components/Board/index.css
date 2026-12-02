@@ -1,24 +1,62 @@
 .board {
   display: flex;
-  gap: 1.5rem;
-  padding: 2rem;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
   justify-content: center;
 }
 
+.board::-webkit-scrollbar {
+  height: 8px;
+}
+
+.board::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.board::-webkit-scrollbar-thumb {
+  background-color: var(--color-border);
+  border-radius: var(--radius-full);
+}
+
 .board-column {
-  background: #f4f5f7;
-  border-radius: 8px;
-  padding: 1rem;
-  min-width: 280px;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md);
+  min-width: 260px;
   max-width: 320px;
+  height: fit-content;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--color-border);
+  transition: box-shadow var(--transition), border-color var(--transition);
+}
+
+/* Column-specific accent colors */
+.board-column[data-status="TODO"] .column-title {
+  color: var(--color-todo);
+}
+
+.board-column[data-status="IN_PROGRESS"] .column-title {
+  color: var(--color-in-progress);
+}
+
+.board-column[data-status="DONE"] .column-title {
+  color: var(--color-done);
 }
 
 .column-title {
-  font-size: 1rem;
+  font-size: 0.875rem;
   font-weight: 600;
-  margin-bottom: 1rem;
+  margin-bottom: var(--space-md);
   text-transform: uppercase;
   letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
 }
 
 .task-list {
@@ -27,48 +65,135 @@
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: var(--space-sm);
 }
 
 .task-card {
-  background: white;
-  border-radius: 6px;
-  padding: 0.75rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--color-border);
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: var(--space-sm);
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+  cursor: grab;
+}
+
+.task-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-border-hover);
+}
+
+.task-card:active {
+  cursor: grabbing;
 }
 
 .task-title {
   font-size: 0.9rem;
   word-break: break-word;
+  color: var(--color-text);
+  line-height: 1.4;
 }
 
 .task-actions {
   display: flex;
-  gap: 0.5rem;
+  gap: var(--space-sm);
   justify-content: space-between;
+  align-items: center;
+  margin-top: var(--space-xs);
 }
 
 .task-actions select {
   flex: 1;
-  padding: 0.25rem;
-  border-radius: 4px;
-  border: 1px solid #ddd;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
   font-size: 0.8rem;
+  color: var(--color-text);
+  background: var(--color-surface);
+  cursor: pointer;
+  transition: border-color var(--transition);
+}
+
+.task-actions select:focus-visible {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-light);
 }
 
 .delete-btn {
-  background: #ff4444;
+  background: var(--color-error);
   color: white;
   border: none;
-  border-radius: 4px;
-  padding: 0.25rem 0.5rem;
+  border-radius: var(--radius-sm);
+  padding: var(--space-xs) var(--space-sm);
   cursor: pointer;
-  font-size: 0.8rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  transition: background var(--transition), transform var(--transition);
 }
 
 .delete-btn:hover {
-  background: #cc0000;
+  background: #dc2626;
+}
+
+.delete-btn:active {
+  transform: translateY(1px);
+}
+
+.delete-btn:focus-visible {
+  outline: 2px solid var(--color-error);
+  outline-offset: 2px;
+}
+
+/* Empty state per column */
+.empty-column {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-lg);
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .board {
+    padding: var(--space-md);
+    gap: var(--space-sm);
+  }
+
+  .board-column {
+    min-width: 200px;
+    max-width: none;
+    flex: 1;
+    padding: var(--space-sm);
+  }
+
+  .column-title {
+    font-size: 0.8rem;
+    margin-bottom: var(--space-sm);
+  }
+
+  .task-card {
+    padding: var(--space-sm);
+  }
+
+  .task-title {
+    font-size: 0.85rem;
+  }
+
+  .task-actions select {
+    font-size: 0.75rem;
+    padding: var(--space-xs);
+  }
+
+  .delete-btn {
+    font-size: 0.7rem;
+    padding: var(--space-xs);
+  }
 }
